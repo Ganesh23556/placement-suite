@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Suite Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="floating-bg bg-1"></div>
+    <div class="floating-bg bg-2"></div>
+
+    <div class="container">
+        <header class="main-header">
+            <div class="user-info" id="userInfo" style="display: none;">
+                <!-- Injected via JS -->
+            </div>
+            <button id="logoutBtn" class="logout-btn" style="display: none;">Logout</button>
+        </header>
+
+        <h1>Placement Suite</h1>
+        <p class="subtitle">Your all-in-one platform for career success. Build your resume, track jobs, and get
+            placement ready.</p>
+
+        <div class="grid" id="toolsGrid">
+            <!-- Card 1: Resume Builder -->
+            <a href="resume-builder/index.html" class="card resume">
+                <div class="icon">📄</div>
+                <h2>AI Resume Builder</h2>
+                <p class="description">Create ATS-friendly resumes with AI-powered suggestions and real-time preview.
+                </p>
+                <span class="btn">Launch Builder</span>
+            </a>
+
+            <!-- Card 2: Placement Assistance -->
+            <a href="placement-assistance/placement-app/dist/index.html" class="card placement">
+                <div class="icon">🚀</div>
+                <h2>Placement Assistance</h2>
+                <p class="description">Prepare for interviews with company insights, round mapping, and expert guidance.
+                </p>
+                <span class="btn">Start Preparing</span>
+            </a>
+
+            <!-- Card 3: Job Tracker -->
+            <a href="jobtracker/dist/index.html" class="card tracker">
+                <div class="icon">💼</div>
+                <h2>Job Tracker</h2>
+                <p class="description">Track your job applications, manage deadlines, and visualize your progress.</p>
+                <span class="btn">Open Tracker</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Check Auth
+        if (!Auth.isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        const user = Auth.getUser();
+        if (user) {
+            const userInfo = document.getElementById('userInfo');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const toolsGrid = document.getElementById('toolsGrid');
+
+            userInfo.style.display = 'block';
+            logoutBtn.style.display = 'block';
+
+            // Show user welcome message
+            userInfo.innerHTML = `<span>Welcome, <b>${user.name}</b> (${user.role === 'admin' ? 'Admin' : 'User'})</span>`;
+
+            // Admin Logic (Mock: Admins see a "Manage Users" button or similar - currently just visual distinction)
+            if (user.role === 'admin') {
+                document.querySelector('h1').innerHTML += ' <span style="font-size: 0.5em; vertical-align: middle; background: var(--primary); padding: 2px 8px; border-radius: 4px;">ADMIN</span>';
+            }
+
+            logoutBtn.addEventListener('click', () => {
+                Auth.logout();
+            });
+
+            // Animate grid on load
+            toolsGrid.style.opacity = '0';
+            toolsGrid.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                toolsGrid.style.transition = 'all 0.6s ease';
+                toolsGrid.style.opacity = '1';
+                toolsGrid.style.transform = 'translateY(0)';
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
